@@ -15,6 +15,7 @@ export function factSheet() {
     lines.push(
       `- ${p.name} (${p.category}): ${p.summary} ${p.description} Tech: ${p.tags.join(", ")}.` +
         (p.live ? ` Live: ${p.live}.` : "") +
+        (p.download ? ` Download (Android app): ${p.download}.` : "") +
         (p.repo ? ` Code: ${p.repo}.` : "")
     );
   }

@@ -262,7 +262,7 @@ ${person.bio.join("\n\n")}
 
 ## Projects
 
-${projects.map((p) => `- [${p.name}](${p.live || p.repo}): ${p.summary} ${p.description}`).join("\n")}
+${projects.map((p) => `- [${p.name}](${p.live || p.repo}): ${p.summary} ${p.description}${p.download ? ` Download the Android app: ${p.download}` : ""}`).join("\n")}
 
 ## Tools
 

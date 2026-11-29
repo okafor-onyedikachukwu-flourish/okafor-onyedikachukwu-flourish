@@ -47,6 +47,11 @@ function ProjectCard({ project, featured = false }) {
           ))}
         </ul>
         <div className="project-links">
+          {project.download && (
+            <a href={project.download} rel="noopener">
+              Download for Android<span className="visually-hidden"> ({project.name} APK)</span>
+            </a>
+          )}
           {project.live && (
             <a href={project.live} target="_blank" rel="noopener">
               Open live site<span className="visually-hidden"> for {project.name}</span>
@@ -75,7 +80,7 @@ export default function Work() {
       <div className="wrap">
         <div className="section-head">
           <h2 id="work-title">Selected work</h2>
-          <p>Every project here is deployed and live. I designed and built each one, from the first sketch to production.</p>
+          <p>Every project here is live online or ready to download. I designed and built each one, from the first sketch to production.</p>
         </div>
 
         <div className="filters" role="group" aria-label="Filter projects">

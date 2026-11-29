@@ -5,7 +5,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const names = (list) => list.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 function describe(p) {
-  const where = p.live ? ` You can try it at ${p.live}.` : p.repo ? ` The code is on GitHub: ${p.repo}.` : "";
+  const where = p.live
+    ? ` You can try it at ${p.live}.`
+    : p.download
+      ? ` You can download the Android app at ${p.download}.`
+      : p.repo
+        ? ` The code is on GitHub: ${p.repo}.`
+        : "";
   return `${p.name}: ${p.description} Built with ${p.tags.join(", ")}.${where}`;
 }
 
@@ -22,7 +28,7 @@ export function localAnswer(question) {
     return describe(first) + (second ? ` He also built ${second.name}, ${second.summary.charAt(0).toLowerCase()}${second.summary.slice(1)}` : "");
   }
   if (intents.location) {
-    return `Flourish is based in ${person.location.text}. All of his projects are live online, so you can try them from anywhere, and you can follow his work on GitHub at ${person.github}.`;
+    return `Flourish is based in ${person.location.text}. All of his projects are live online or ready to download, so you can try them from anywhere, and you can follow his work on GitHub at ${person.github}.`;
   }
   if (intents.ai) {
     const ai = projects.filter((p) => p.category === "ai");

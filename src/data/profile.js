@@ -36,7 +36,7 @@ export const person = {
   bio: [
     "I’m Okafor Onyedikachukwu Flourish, a 14-year-old full-stack developer, graphic designer and AI developer based in Nsukka, Enugu State, Nigeria. I design the brand, build the interface and wire up the back end myself, then ship it to production on Vercel or Render.",
     "My recent work is mostly AI: FlorScene.Agent turns one prompt into a multi-track film sequence using a crew of AI agents, and OmniDesk Local uses Gemini AI to triage customer messages for small service businesses.",
-    "I also build practical tools: EcoSmart for smarter waste management, a SaaS workspace for trade crews, and a smart motorcycle parking sign-in. Every project here is live, so you can open it and try it."
+    "I also build practical tools: Skora, an Android app that marks exam scripts from a phone scan for my teacher; EcoSmart for smarter waste management; a SaaS workspace for trade crews; and a smart motorcycle parking sign-in. Every project here is live or ready to download, so you can try it."
   ],
   github: "https://github.com/okafor-onyedikachukwu-flourish",
   links: [
@@ -102,7 +102,7 @@ export const seo = {
   keywords: [
     "Okafor Onyedikachukwu Flourish", "Flourish Okafor", "Onyedikachukwu Flourish Okafor", "Flourish Onyedikachukwu Okafor",
     "full-stack developer", "AI developer", "graphic designer", "React developer", "young developer",
-    "FlorScene.Agent", "OmniDesk Local", "Vynk", "FlorXup", "SiteQuote AI", "EcoSmart",
+    "FlorScene.Agent", "OmniDesk Local", "Skora", "Vynk", "FlorXup", "SiteQuote AI", "EcoSmart",
     "developer in Nsukka", "Enugu State developer", "Nigerian developer", "Nigerian AI developer"
   ],
   // The day this portfolio first went live. Keep it fixed; dateModified updates on every build.
@@ -126,6 +126,20 @@ export const categories = [
 ];
 
 export const projects = [
+  {
+    slug: "skora",
+    name: "Skora",
+    category: "ai",
+    year: 2026,
+    summary: "An Android app that marks objective exam scripts from a phone scan, built for my teacher.",
+    description:
+      "A teacher enters the answer key once, then scans each script with her phone. Skora reads printed bubble sheets and handwritten answers on any paper, such as foolscap, marks every question and adds up the score. Handwriting is read on the phone by ML Kit and Skora’s own reader model, which I trained on handwritten letters and digits; only unclear answers go to Gemini through a Supabase Edge Function. Scores stay on the phone in SQLite, with class summaries, the most-missed questions and a spreadsheet export.",
+    tags: ["React Native + Expo", "On-device AI", "Gemini API", "SQLite"],
+    download: "https://github.com/okafor-onyedikachukwu-flourish/Skora/releases/download/build-6/skora-6.apk",
+    repo: "https://github.com/okafor-onyedikachukwu-flourish/Skora",
+    image: shot("skora"),
+    imageAlt: "Okafor Onyedikachukwu Flourish – Skora exam marking app result screen showing a score of 36 out of 40"
+  },
   {
     slug: "flaria",
     name: "Flaria",
