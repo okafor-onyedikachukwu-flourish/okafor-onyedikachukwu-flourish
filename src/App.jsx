@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import NeuralBackground from "./components/NeuralBackground.jsx";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
@@ -23,6 +24,7 @@ export default function App() {
         <About />
       </main>
       <Footer />
+      <Analytics />
     </>
   );
 }
