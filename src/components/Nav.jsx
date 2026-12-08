@@ -1,4 +1,5 @@
 import { person } from "../data/profile.js";
+import ThemeSwitch from "./ThemeSwitch.jsx";
 
 const links = [
   ["#work", "Work"],
@@ -25,6 +26,7 @@ export default function Nav() {
         <a className="nav-cta" href={person.github} target="_blank" rel="me noopener">
           GitHub
         </a>
+        <ThemeSwitch />
       </nav>
     </header>
   );

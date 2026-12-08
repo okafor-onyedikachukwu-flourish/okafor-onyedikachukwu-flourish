@@ -83,7 +83,7 @@ export const person = {
       height: 1022
     }
   },
-  ogImage: "/assets/images/okafor-onyedikachukwu-flourish-share-card.jpg"
+  ogImage: "/assets/images/okafor-onyedikachukwu-flourish-share.jpg"
 };
 
 // ---------------------------------------------------------------------------
@@ -119,8 +119,6 @@ const shot = (slug) => ({
   sm: `/assets/images/projects/okafor-onyedikachukwu-flourish-${slug}-sm.webp`,
   lg: `/assets/images/projects/okafor-onyedikachukwu-flourish-${slug}-lg.webp`
 });
-
-const unsplash = (id, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 
 export const categories = [
   { id: "all", label: "All work" },
@@ -198,8 +196,7 @@ export const projects = [
     tags: ["AI", "In progress"],
     live: null, // Add the live URL from your Vercel dashboard (it was cut off in the recording).
     repo: "https://github.com/okafor-onyedikachukwu-flourish/FlorNeuroPulse",
-    remoteImage: unsplash("photo-1677442136019-21780ecad995"),
-    imageAlt: "Okafor Onyedikachukwu Flourish – FlorNeuroPulse AI project, abstract neural network visual"
+    imageAlt: "Okafor Onyedikachukwu Flourish – FlorNeuroPulse AI project"
   },
   {
     slug: "vynk",
@@ -347,26 +344,6 @@ export const stack = [
       { name: "Illustrator", icon: devicon("illustrator/illustrator-plain") },
       { name: "Canva", icon: devicon("canva/canva-original") }
     ]
-  }
-];
-
-// Supplemental visuals for the AI Machine section (Unsplash, hotlinked as
-// Unsplash requires). SmartImage falls back to a gradient if one fails.
-export const machineVisuals = [
-  {
-    src: unsplash("photo-1558494949-ef010cbdcc31", 720),
-    alt: "Server racks representing the Node.js back end of Okafor Onyedikachukwu Flourish’s AI machine",
-    caption: "Orchestration server"
-  },
-  {
-    src: unsplash("photo-1518770660439-4636190af475", 720),
-    alt: "Circuit board close-up representing the inference layer of Okafor Onyedikachukwu Flourish’s AI machine",
-    caption: "Inference layer"
-  },
-  {
-    src: unsplash("photo-1451187580459-43490279c0fa", 720),
-    alt: "Global network visual representing streaming delivery in Okafor Onyedikachukwu Flourish’s AI machine",
-    caption: "Streaming edge"
   }
 ];
 

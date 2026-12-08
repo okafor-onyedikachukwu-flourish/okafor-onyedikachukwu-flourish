@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { machineVisuals, suggestedQuestions } from "../data/profile.js";
+import { suggestedQuestions } from "../data/profile.js";
 import { answerInBrowser, streamChat } from "../lib/api.js";
 import { useLiveMetrics } from "../hooks/useLiveMetrics.js";
-import SmartImage from "./SmartImage.jsx";
+import { SectionHead } from "./Motion.jsx";
 import Sparkline from "./Sparkline.jsx";
 
 const STAGES = [
@@ -135,13 +135,10 @@ export default function Machine() {
   return (
     <section className="section" id="machine" ref={sectionRef} aria-labelledby="machine-title">
       <div className="wrap">
-        <div className="section-head">
-          <h2 id="machine-title">The AI Machine</h2>
-          <p>
-            Ask anything about my work. Your question runs through a four-stage pipeline on my Node.js server, and the
-            answer streams back to you live, word by word.
-          </p>
-        </div>
+        <SectionHead id="machine-title" title="The AI Machine">
+          Ask anything about my work. Your question runs through a four-stage pipeline on my Node.js server, and the
+          answer streams back to you live, word by word.
+        </SectionHead>
 
         <div className="machine-grid">
           <div className="panel console">
@@ -287,16 +284,6 @@ export default function Machine() {
           </div>
         </div>
 
-        <ul className="visuals" aria-label="Inside the AI Machine">
-          {machineVisuals.map((v) => (
-            <li key={v.caption}>
-              <figure className="visual">
-                <SmartImage src={v.src} alt={v.alt} width="720" height="540" sizes="(max-width: 720px) 72vw, 380px" fallbackLabel={v.caption} />
-                <figcaption>{v.caption}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

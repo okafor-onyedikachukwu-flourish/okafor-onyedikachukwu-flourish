@@ -6,8 +6,8 @@
   "description": "Portfolio of Okafor Onyedikachukwu Flourish, full-stack developer, graphic designer and AI developer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1B1410",
-  "theme_color": "#1B1410",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/icon-192.png",

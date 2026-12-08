@@ -1,29 +1,15 @@
-import { person } from "../data/profile.js";
+import { person, projects } from "../data/profile.js";
+import { DimLine, Reveal } from "./Motion.jsx";
 
 export default function About() {
-  const portrait = person.portraits.about;
+  const tryable = projects.filter((p) => p.live || p.download).length;
+  const profiles = person.links.filter((l) => l.label !== "Previous portfolio");
   return (
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="wrap about">
-        <div className="about-photo">
-          <picture>
-            <source
-              type="image/webp"
-              srcSet={`${portrait.base}-480.webp 480w, ${portrait.base}-840.webp 840w`}
-              sizes="(max-width: 820px) 80vw, 400px"
-            />
-            <img
-              src={`${portrait.base}.jpg`}
-              alt={portrait.alt}
-              width={portrait.width}
-              height={portrait.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-        </div>
-        <div className="about-text">
+        <Reveal className="about-text">
           <h2 id="about-title">About Flourish</h2>
+          <DimLine />
           <p className="aka">{person.aka}</p>
           {person.bio.map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>
@@ -36,7 +22,35 @@ export default function About() {
               Ask my AI a question
             </a>
           </div>
-        </div>
+        </Reveal>
+
+        <Reveal as="dl" className="facts" delay={0.1}>
+          <div>
+            <dt>Based in</dt>
+            <dd>{person.location.text}</dd>
+          </div>
+          <div>
+            <dt>Works on</dt>
+            <dd>Design, front end, back end and AI</dd>
+          </div>
+          <div>
+            <dt>Projects you can try</dt>
+            <dd>{tryable}</dd>
+          </div>
+          <div>
+            <dt>Find me on</dt>
+            <dd>
+              {profiles.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 && ", "}
+                  <a href={l.href} target="_blank" rel="me noopener">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+            </dd>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
