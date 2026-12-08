@@ -39,8 +39,10 @@ export const person = {
     "I also build practical tools: Skora, an Android app that marks exam scripts from a phone scan for my teacher; EcoSmart for smarter waste management; a SaaS workspace for trade crews; and a smart motorcycle parking sign-in. Every project here is live or ready to download, so you can try it."
   ],
   github: "https://github.com/okafor-onyedikachukwu-flourish",
+  instagram: "https://www.instagram.com/orbix012/",
   links: [
     { label: "GitHub", href: "https://github.com/okafor-onyedikachukwu-flourish" },
+    { label: "Instagram", href: "https://www.instagram.com/orbix012/" },
     { label: "Previous portfolio", href: "https://flourish-okafor-portfolio.vercel.app" }
   ],
   // Linked to Wikipedia so search engines know exactly which topic is meant.
