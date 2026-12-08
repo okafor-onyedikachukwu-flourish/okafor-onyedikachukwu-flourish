@@ -45,6 +45,7 @@ const headTags = [
   `<link rel="canonical" href="${HOME}" />`,
   `<link rel="me" href="${attr(person.github)}" />`,
   `<link rel="me" href="${attr(person.instagram)}" />`,
+  `<link rel="me" href="${attr(person.tiktok)}" />`,
   `<link rel="author" type="text/plain" href="/humans.txt" />`,
   `<link rel="sitemap" type="application/xml" href="/sitemap.xml" />`,
   meta("application-name", person.fullName),
@@ -180,7 +181,7 @@ const graph = {
         skills: o.skills.join(", ")
       })),
       knowsAbout: person.knowsAbout.map((k) => (k.sameAs ? { "@type": "Thing", name: k.name, sameAs: k.sameAs } : k.name)),
-      sameAs: [person.github, person.instagram, ...archive.map((a) => a.href)],
+      sameAs: [person.github, person.instagram, person.tiktok, ...archive.map((a) => a.href)],
       workExample: projectNodes.map((p) => ({ "@id": p["@id"] })),
       mainEntityOfPage: { "@id": id("profilepage") }
     },
@@ -241,6 +242,7 @@ Also known as: ${person.alternateNames.join(", ")}
 Location: ${person.location.text}
 GitHub: ${person.github}
 Instagram: ${person.instagram}
+TikTok: ${person.tiktok}
 
 /* SITE */
 Last update: ${today}
@@ -275,6 +277,7 @@ ${allTools}
 - [Portfolio](${HOME})
 - [GitHub](${person.github})
 - [Instagram](${person.instagram})
+- [TikTok](${person.tiktok})
 `
 );
 

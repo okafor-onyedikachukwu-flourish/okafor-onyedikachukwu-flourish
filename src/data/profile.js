@@ -40,9 +40,11 @@ export const person = {
   ],
   github: "https://github.com/okafor-onyedikachukwu-flourish",
   instagram: "https://www.instagram.com/orbix012/",
+  tiktok: "https://www.tiktok.com/@flourish.okafor",
   links: [
     { label: "GitHub", href: "https://github.com/okafor-onyedikachukwu-flourish" },
     { label: "Instagram", href: "https://www.instagram.com/orbix012/" },
+    { label: "TikTok", href: "https://www.tiktok.com/@flourish.okafor" },
     { label: "Previous portfolio", href: "https://flourish-okafor-portfolio.vercel.app" }
   ],
   // Linked to Wikipedia so search engines know exactly which topic is meant.
