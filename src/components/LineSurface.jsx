@@ -7,7 +7,6 @@ import { useEffect, useRef } from "react";
 const ROWS = 120; // lines
 const COLS = 64; // points along each line
 const LEVELS = 14; // shades of ink, batched so each frame is a handful of strokes
-const BAND = [54, 63]; // lines drawn in the theme's blue
 const PITCH_MIN = 0.12;
 const PITCH_MAX = 1.35;
 
@@ -34,7 +33,6 @@ export default function LineSurface() {
 
     const view = { yaw: -0.42, pitch: 0.62, vYaw: 0, vPitch: 0, morph: 0, vMorph: 0, t: 0, fit: 1, bx: 0, by: 0, fitted: false };
     let ink = [0, 0, 0];
-    let blue = [42, 104, 220];
     let inkMode = true; // dark lines on a light page; light lines on a dark page
     let w = 0;
     let h = 0;
@@ -48,7 +46,6 @@ export default function LineSurface() {
     const readColours = () => {
       const cs = getComputedStyle(document.documentElement);
       ink = hexToRgb(cs.getPropertyValue("--text") || "#000");
-      blue = hexToRgb(cs.getPropertyValue("--blue") || "#2a68dc");
       const bg = hexToRgb(cs.getPropertyValue("--bg") || "#fff");
       inkMode = bg[0] * 0.299 + bg[1] * 0.587 + bg[2] * 0.114 > 140;
     };
@@ -151,25 +148,22 @@ export default function LineSurface() {
 
       ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = 0.8;
-      const paths = Array.from({ length: LEVELS * 2 }, () => new Path2D());
+      const paths = Array.from({ length: LEVELS }, () => new Path2D());
       for (let r = 0; r < ROWS; r++) {
-        const band = r >= BAND[0] && r <= BAND[1] ? LEVELS : 0;
         for (let c = 0; c < COLS - 1; c++) {
           const i = r * COLS + c;
           const b = (lit[i] + lit[i + 1]) / 2;
           const raw = inkMode ? 1 - b : b; // ink darkens in shadow; chalk brightens in light
           const shade = Math.min(1, Math.max(0, (raw - 0.05) * 1.4));
           const level = Math.min(LEVELS - 1, Math.floor(shade * LEVELS));
-          const p = paths[band + level];
+          const p = paths[level];
           p.moveTo(px[i], py[i]);
           p.lineTo(px[i + 1], py[i + 1]);
         }
       }
-      for (let k = 0; k < LEVELS * 2; k++) {
-        const level = k % LEVELS;
-        const [cr, cg, cb] = k < LEVELS ? ink : blue;
-        const k01 = (level + 0.5) / LEVELS;
-        const alpha = k < LEVELS ? 0.3 + 0.7 * k01 : 0.55 + 0.45 * k01;
+      const [cr, cg, cb] = ink;
+      for (let k = 0; k < LEVELS; k++) {
+        const alpha = 0.3 + 0.7 * ((k + 0.5) / LEVELS);
         ctx.strokeStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
         ctx.stroke(paths[k]);
       }
