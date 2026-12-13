@@ -674,6 +674,37 @@ section {
   }
 }
 
+/* Line surface: an interactive drawing between the intro and the work ---- */
+.surface-band {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.surface-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 56vw, 620px);
+  cursor: grab;
+  touch-action: pan-y; /* vertical swipes still scroll the page on phones */
+  -webkit-tap-highlight-color: transparent;
+}
+.surface-canvas:active {
+  cursor: grabbing;
+}
+.surface-canvas:focus-visible {
+  outline-offset: -6px;
+}
+.surface-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.1rem;
+  margin: 0 auto;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  pointer-events: none;
+}
+
 /* Work: filters + carousel ---------------------------------------------- */
 .work-bar {
   display: flex;
