@@ -35,7 +35,7 @@ export const person = {
     "I’m 14, based in Nsukka, Enugu State, Nigeria, and I build real products end to end: React and Next.js interfaces, Node back ends, AI agents powered by large language models, and the visual identity that ties them together.",
   bio: [
     "I’m Okafor Onyedikachukwu Flourish, a 14-year-old full-stack developer, graphic designer and AI developer based in Nsukka, Enugu State, Nigeria. I design the brand, build the interface and wire up the back end myself, then ship it to production on Vercel or Render.",
-    "My recent work is mostly AI: FlorScene.Agent turns one prompt into a multi-track film sequence using a crew of AI agents, and OmniDesk Local uses Gemini AI to triage customer messages for small service businesses.",
+    "My recent work is mostly AI: Kaveat checks whether a message is a scam and marks the words that gave it away, FlorScene.Agent turns one prompt into a multi-track film sequence using a crew of AI agents, and OmniDesk Local uses Gemini AI to triage customer messages for small service businesses.",
     "I also build practical tools: Skora, an Android app that marks exam scripts from a phone scan for my teacher; EcoSmart for smarter waste management; a SaaS workspace for trade crews; and a smart motorcycle parking sign-in. Every project here is live or ready to download, so you can try it."
   ],
   github: "https://github.com/okafor-onyedikachukwu-flourish",
@@ -106,7 +106,7 @@ export const seo = {
   keywords: [
     "Okafor Onyedikachukwu Flourish", "Flourish Okafor", "Onyedikachukwu Flourish Okafor", "Flourish Onyedikachukwu Okafor",
     "full-stack developer", "AI developer", "graphic designer", "React developer", "young developer",
-    "FlorScene.Agent", "OmniDesk Local", "Skora", "Vynk", "FlorXup", "SiteQuote AI", "EcoSmart",
+    "Kaveat", "FlorScene.Agent", "OmniDesk Local", "Skora", "Vynk", "FlorXup", "SiteQuote AI", "EcoSmart",
     "developer in Nsukka", "Enugu State developer", "Nigerian developer", "Nigerian AI developer"
   ],
   // The day this portfolio first went live. Keep it fixed; dateModified updates on every build.
@@ -128,6 +128,20 @@ export const categories = [
 ];
 
 export const projects = [
+  {
+    slug: "kaveat",
+    name: "Kaveat",
+    category: "ai",
+    year: 2026,
+    summary: "Checks whether a message is a scam and marks the words that gave it away.",
+    description:
+      "Paste or share a suspicious SMS, WhatsApp message or email and Kaveat gives a straight answer: high risk, be careful or low risk. Red-flag rules check the message instantly, even offline, then Gemini reads the whole message through Vercel AI Gateway. Names, phone numbers and account numbers are hidden before the AI sees anything. The risky words are highlighted in the message itself and each reason is explained in plain English, with scam-awareness videos from the U.S. Federal Trade Commission on the home screen. It installs as an app, so a message can be shared straight into Kaveat. My solo entry for the Future Impact Challenge 2027.",
+    tags: ["Gemini AI", "PWA", "Node.js", "Vercel"],
+    live: "https://kaveat-beta.vercel.app",
+    repo: "https://github.com/okafor-onyedikachukwu-flourish/Kaveat",
+    image: shot("kaveat"),
+    imageAlt: "Okafor Onyedikachukwu Flourish – Kaveat scam message checker marking a fake bank alert as likely a scam, with the risky words highlighted"
+  },
   {
     slug: "skora",
     name: "Skora",
