@@ -155,7 +155,7 @@ export const projects = [
     tags: ["React Native + Expo", "On-device AI", "Gemini API", "SQLite", "PWA"],
     live: "https://unidesc-model.vercel.app",
     image: shot("unisdek"),
-    imageAlt: "Okafor Onyedikachukwu Flourish – Unisdek exam marking app welcome screen: mark objective scripts in minutes"
+    imageAlt: "Okafor Onyedikachukwu Flourish – Unisdek exam marking app: a phone scanning a bubble answer sheet and showing a score of 36 out of 40"
   },
   {
     slug: "flaria",
