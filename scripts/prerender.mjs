@@ -101,6 +101,7 @@ const projectNodes = projects.map((p) => ({
   "@type": "CreativeWork",
   "@id": id(`project-${p.slug}`),
   name: p.name,
+  ...(p.alternateName ? { alternateName: p.alternateName } : {}),
   headline: p.summary,
   description: p.description,
   url: p.live || p.repo,
